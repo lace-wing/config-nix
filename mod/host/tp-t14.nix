@@ -72,6 +72,8 @@
   services.pipewire = {
     enable = true;
     pulse.enable = true;
+    alsa.enable = true;
+    alsa.support32Bit = true;
   };
 
   services.blueman.enable = true;
@@ -88,6 +90,34 @@
   # services.fprintd.tod.driver = pkgs.libfprint-2-tod1-vfs0090; # (If the vfs0090 Driver does not work, use the following driver)
   services.fprintd.tod.driver = pkgs.libfprint-2-tod1-goodix; # (On my device it only worked with this driver)
 
+  xdg = {
+    portal = {
+      enable = true;
+      wlr = {
+        enable = true;
+        settings = {
+          screencast = {
+            chooser_type = "simple";
+            chooser_cmd = "${pkgs.slurp}/bin/slurp -f '%o' -or";
+          };
+        };
+      };
+      extraPortals = [
+        pkgs.xdg-desktop-portal-gtk
+        pkgs.xdg-desktop-portal-wlr
+      ];
+      config.sway = {
+        default = [
+          "gtk"
+          "wlr"
+        ];
+
+        "org.freedesktop.impl.portal.ScreenCast" = ["wlr"];
+        "org.freedesktop.impl.portal.Screenshot" = ["wlr"];
+      };
+    };
+  };
+
   environment.shells = with pkgs; [
     bashInteractive
     zsh
@@ -103,7 +133,6 @@
     vim
     wget
     git
-    wl-clipboard
   ];
 
   programs.nix-ld = {
