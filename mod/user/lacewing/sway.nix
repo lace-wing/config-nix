@@ -6,7 +6,7 @@
   ...
 }: let
 in {
-  home.packages = lib.optional isLinux (with pkgs; [
+  home.packages = lib.mkIf isLinux (with pkgs; [
     wl-clipboard
     grim
     slurp
