@@ -1,15 +1,16 @@
 {
   isLinux,
   isGui,
+  lib,
   pkgs,
   ...
 }: let
 in {
-  home.packages = with pkgs; [
+  home.packages = lib.optional isLinux (with pkgs; [
     wl-clipboard
     grim
     slurp
-  ];
+  ]);
 
   wayland.windowManager.sway = {
     enable = isLinux && isGui;
