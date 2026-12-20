@@ -52,6 +52,7 @@
   "loop"
   "module"
   "mut"
+  "type"
   "use"
   "where"
   (match_guard)
