@@ -87,6 +87,7 @@ in {
       sing-box
       sing-geoip
       sing-geosite
+      uim
     ]
     ++ fontPackages
     ++ lib.optionals isGui [
@@ -94,7 +95,6 @@ in {
       mpv
     ]
     ++ lib.optionals (!isGui) [
-      uim
     ]
     ++ lib.optionals isDarwin [
       # This is automatically setup on Linux
