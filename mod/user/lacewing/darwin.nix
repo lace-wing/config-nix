@@ -41,7 +41,6 @@ in {
       "voov-meeting"
       "legcord"
       "mumble"
-      "zerotier-one"
       "zotero"
       "sf-symbols" # various icons used in sketchybar, etc.
       "affinity-designer"

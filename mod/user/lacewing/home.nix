@@ -87,7 +87,6 @@ in {
       sing-box
       sing-geoip
       sing-geosite
-      uim
     ]
     ++ fontPackages
     ++ lib.optionals isGui [
@@ -104,6 +103,7 @@ in {
     ++ lib.optionals (isLinux && !isWSL) [
       valgrind
       below
+      uim
       quartus-prime-lite
     ];
 
